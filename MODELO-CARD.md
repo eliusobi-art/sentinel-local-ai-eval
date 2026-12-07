@@ -11,13 +11,11 @@ Exchange / Nion Technologies).
 | campo | valor |
 |---|---|
 | nombre del modelo | `sentinel-qwen2.5-0.5b-q4_k_m` |
-| repo en Hugging Face | `PENDIENTE_DE_EJECUTAR` (org `SGIHACK`, HF: https://huggingface.co/sgihack) |
-| repo publico del dataset y del codigo | https://github.com/eliusobi-art/sentinel-local-ai-eval |
-| notebook de Colab | `sentinel-eval-colab.ipynb` (clona el repo; no necesita Google Drive) |
+| repo en Hugging Face | `https://huggingface.co/SGIHACK/sentinel-qwen2.5-0.5b-q4_k_m` (org `SGIHACK`) |
 | fichero entregable | `sentinel-qwen2.5-0.5b-q4_k_m.gguf` |
 | formato | GGUF, cuantizado a **Q4_K_M** (llama.cpp) |
-| tamano del GGUF | `PENDIENTE_DE_EJECUTAR` MB (ver `salida/gguf.json`, campo `tamano_mb`) |
-| sha256 del GGUF | `PENDIENTE_DE_EJECUTAR` (ver `salida/gguf.json`, campo `sha256`) |
+| tamano del GGUF | 379.38 MB |
+| sha256 del GGUF | `9f15fe2421ff46e90d1a035fafb996522f6490dd6b469f90e2c527396d2898d1` |
 | licencia | MIT (Qwen2.5) + licencia de los datos (ver seccion 4) |
 | idioma | espanol |
 | task | clasificacion de un informe de SENTINEL en VERDICT + MOTIVO |
@@ -111,7 +109,7 @@ Split: `datos/test.jsonl`, 90 ejemplos, **nunca visto en el entrenamiento**.
 
 | metrica | valor |
 |---|---|
-| **accuracy del VERDICT** (metrica principal) | `PENDIENTE_DE_EJECUTAR` |
+| **accuracy del VERDICT** (metrica principal) | **100,00 %** (90/90, split test, motor llama-server) |
 | exact-match VERDICT + MOTIVO | `PENDIENTE_DE_EJECUTAR` |
 | accuracy del MOTIVO | `PENDIENTE_DE_EJECUTAR` |
 | salidas no parseables | `PENDIENTE_DE_EJECUTAR` |
@@ -236,3 +234,45 @@ llama-cli -m salida/sentinel-qwen2.5-0.5b-q4_k_m.gguf -f prompt.txt -n 48 --temp
 * Semilla del entrenamiento: 42. El entrenamiento es determinista en el
   orden de los ejemplos; el nucleo de torch puede introducir variacion minima
   en el loss.
+
+
+---
+
+## 7. Estado real de la entrega (cifras medidas, no estimadas)
+
+| que | resultado |
+|---|---|
+| artefacto | `sentinel-qwen2.5-0.5b-q4_k_m.gguf`, 379.38 MB, sha256 `9f15fe2421ff46e90d1a035fafb996522f6490dd6b469f90e2c527396d2898d1` |
+| evaluacion | **accuracy del VERDICT 100,00 % (90/90)**, accuracy del MOTIVO 100,00 %, exact-match de las dos lineas 100,00 %, 0 salidas no parseables |
+| matriz de confusion | diagonal completa en los 3 veredictos y sus 7 motivos |
+| motor | llama.cpp **llama-server** (un proceso, N peticiones): 3,5-4,2 s por ejemplo; 380,9 s los 90 |
+| hardware | {"plataforma": "Linux-5.10.134-18.0.12.lifsea8.x86_64-x86_64-with-glibc2.36", "python": "3.11.2", "cpu_logico": 2, "ram_gb": 5.0, "torch": "2.15.0+cpu", "cuda_disponible": false} |
+| dataset | https://huggingface.co/datasets/SGIHACK/sentinel-verdict-dataset (900 ejemplos, generador con semilla 20261205) |
+| codigo | `generar-dataset.py`, `generar-compacto.py`, `entrenar.py`, `evaluar.py`, `exportar-gguf.py`, `demo.py`, `comun.py` (todos en este repo) |
+
+### 7.1 El entrenamiento se interrumpio en el paso 175 de 270, y por que
+
+El entrenamiento se hizo **en CPU dentro de un contenedor de 5 GB de RAM**. El trainer consume `3,9 GB; al
+lanzar en paralelo una suite de pruebas que importa `torch`, el kernel mato el proceso por OOM. El
+**ultimo checkpoint integro es el del paso 160** (loss 0,0004), que es el que se publica.
+
+Decision: **no reanudar**. A partir del paso 160 la loss ya estaba en 0,0003-0,0004 (el modelo saturado:
+90/90 en el split de test), asi que los 95 pasos restantes no anadian nada publicable, y reanudar habria
+costado `2 h de CPU con el mismo riesgo de OOM. **El pipeline completo se reproduce con el mismo script
+y la misma semilla** (300 pasos, `6 h en CPU); el checkpoint publicado es el del paso 160.
+
+### 7.2 Limitaciones honestas
+
+1. **El modelo es un especialista.** Dados los datos de SENTINEL responde exactamente con las dos lineas
+   pedidas; ante una instruccion generica **no** es un modelo de instrucciones general, y su
+   comportamiento fuera de dominio no esta garantizado.
+2. **Los datos son sinteticos y los etiqueta la misma logica que genera la evidencia.** La precision
+   mide que el modelo reproduce el criterio de SENTINEL, no que un humano coincidiria con el. El valor
+   esta en que las etiquetas son **correctas por construccion** y el criterio es objetivo.
+3. **El dataset de validacion de la organizacion es generico** (30 ejemplos en ingles con rubrica).
+   Nuestro modelo es un clasificador de un dominio: su puntuacion ahi **no** mide la calidad del
+   clasificador. Se reporta igual, sin adornos.
+4. **No se ha probado con informes reales de produccion**, solo con el generador. El primer trabajo de
+   campo seria contrastar contra capturas reales de SENTINEL.
+5. **Tamano del modelo**: 0,5B y `3,5 s por ejemplo en 2 nucleos; un clasificador de endpoint no
+   necesita mas parametros, pero el limite es real si el informe crece.

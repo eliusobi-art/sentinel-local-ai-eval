@@ -1,0 +1,22 @@
+{
+  "artefacto": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/output/cripto/hackathon-sgihack/salida/sentinel-qwen2.5-0.5b-q4_k_m.gguf",
+  "nombre": "sentinel-qwen2.5-0.5b-q4_k_m.gguf",
+  "cuantizacion": "Q4_K_M",
+  "tamano_mb": 379.38,
+  "sha256": "9f15fe2421ff46e90d1a035fafb996522f6490dd6b469f90e2c527396d2898d1",
+  "modelo_base": "/workspace/modelos/Qwen2.5-0.5B-Instruct",
+  "adaptador": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/output/cripto/hackathon-sgihack/salida/compacta/adapter",
+  "modelo_combinado": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/output/cripto/hackathon-sgihack/salida/merged",
+  "gguf_f16_intermedio": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/output/cripto/hackathon-sgihack/salida/sentinel-qwen2.5-0.5b-q4_k_m-f16.gguf",
+  "llama_quantize": "/workspace/herramientas/llama-b13019/llama-quantize",
+  "convert_hf_to_gguf": "/workspace/herramientas/llama.cpp-master/convert_hf_to_gguf.py",
+  "tiempo_s": 95.0,
+  "hardware": {
+    "plataforma": "Linux-5.10.134-18.0.12.lifsea8.x86_64-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "cpu_logico": 2,
+    "ram_gb": 5.0,
+    "torch": "2.15.0+cpu",
+    "cuda_disponible": false
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "modo": "real",
+  "aviso": "Cifras reales del modelo sobre el split de test",
+  "split": "test",
+  "fichero_datos": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/output/cripto/hackathon-sgihack/datos/compacto/test.jsonl",
+  "modelo": "salida/sentinel-qwen2.5-0.5b-q4_k_m.gguf",
+  "motor": "llama-server",
+  "metricas": {
+    "n_ejemplos": 90,
+    "accuracy_verdict": 1.0,
+    "accuracy_motivo": 1.0,
+    "exact_match_verdict_motivo": 1.0,
+    "salidas_no_parseables": 0,
+    "matriz_confusion_clase": {
+      "VIVO/EL_ENDPOINT_ESTA_SANO": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 32,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "DEGRADADO/LA_PLAYLIST_NO_AVANZA": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 15,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 4,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 12,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 4,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "CAIDO/EL_DOMINIO_NO_RESUELVE": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 12,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "CAIDO/ERROR_DE_RED_O_HTTP": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 11,
+        "SIN_PARCER/SIN_PARCER": 0
+      },
+      "SIN_PARCER/SIN_PARCER": {
+        "VIVO/EL_ENDPOINT_ESTA_SANO": 0,
+        "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 0,
+        "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 0,
+        "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 0,
+        "CAIDO/EL_DOMINIO_NO_RESUELVE": 0,
+        "CAIDO/ERROR_DE_RED_O_HTTP": 0,
+        "SIN_PARCER/SIN_PARCER": 0
+      }
+    },
+    "matriz_confusion_verdicto": {
+      "VIVO": {
+        "VIVO": 32,
+        "DEGRADADO": 0,
+        "CAIDO": 0,
+        "SIN_PARCER": 0
+      },
+      "DEGRADADO": {
+        "VIVO": 0,
+        "DEGRADADO": 35,
+        "CAIDO": 0,
+        "SIN_PARCER": 0
+      },
+      "CAIDO": {
+        "VIVO": 0,
+        "DEGRADADO": 0,
+        "CAIDO": 23,
+        "SIN_PARCER": 0
+      },
+      "SIN_PARCER": {
+        "VIVO": 0,
+        "DEGRADADO": 0,
+        "CAIDO": 0,
+        "SIN_PARCER": 0
+      }
+    },
+    "prf_clase": {
+      "VIVO/EL_ENDPOINT_ESTA_SANO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 32
+      },
+      "DEGRADADO/LA_PLAYLIST_NO_AVANZA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      },
+      "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "CAIDO/EL_DOMINIO_NO_RESUELVE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "CAIDO/ERROR_DE_RED_O_HTTP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      }
+    },
+    "prf_verdicto": {
+      "VIVO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 32
+      },
+      "DEGRADADO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 35
+      },
+      "CAIDO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 23
+      }
+    },
+    "distribucion_real": {
+      "DEGRADADO/EL_CERTIFICADO_TLS_FALLA": 12,
+      "DEGRADADO/LA_PLAYLIST_NO_AVANZA": 15,
+      "VIVO/EL_ENDPOINT_ESTA_SANO": 32,
+      "CAIDO/ERROR_DE_RED_O_HTTP": 11,
+      "DEGRADADO/PLAYLIST_CERRADA_NO_ES_DIRECTO": 4,
+      "CAIDO/EL_DOMINIO_NO_RESUELVE": 12,
+      "DEGRADADO/EL_CERTIFICADO_TLS_CADUCA_PRONTO": 4
+    }
+  },
+  "muestras": [
+    {
+      "esperado": "VERDICT: DEGRADADO / MOTIVO: EL_CERTIFICADO_TLS_FALLA",
+      "generado": "VERDICT: DEGRADADO\nMOTIVO: EL_CERTIFICADO_TLS_FALLA",
+      "segundos": 41.85
+    },
+    {
+      "esperado": "VERDICT: DEGRADADO / MOTIVO: LA_PLAYLIST_NO_AVANZA",
+      "generado": "VERDICT: DEGRADADO\nMOTIVO: LA_PLAYLIST_NO_AVANZA",
+      "segundos": 11.66
+    },
+    {
+      "esperado": "VERDICT: VIVO / MOTIVO: EL_ENDPOINT_ESTA_SANO",
+      "generado": "VERDICT: VIVO\nMOTIVO: EL_ENDPOINT_ESTA_SANO",
+      "segundos": 4.29
+    },
+    {
+      "esperado": "VERDICT: VIVO / MOTIVO: EL_ENDPOINT_ESTA_SANO",
+      "generado": "VERDICT: VIVO\nMOTIVO: EL_ENDPOINT_ESTA_SANO",
+      "segundos": 3.87
+    },
+    {
+      "esperado": "VERDICT: CAIDO / MOTIVO: ERROR_DE_RED_O_HTTP",
+      "generado": "VERDICT: CAIDO\nMOTIVO: ERROR_DE_RED_O_HTTP",
+      "segundos": 2.8
+    }
+  ],
+  "tiempo_s": 380.9,
+  "hardware": {
+    "plataforma": "Linux-5.10.134-18.0.12.lifsea8.x86_64-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "cpu_logico": 2,
+    "ram_gb": 5.0,
+    "torch": "2.15.0+cpu",
+    "cuda_disponible": false
+  }
+}
