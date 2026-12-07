@@ -12,6 +12,8 @@ Exchange / Nion Technologies).
 |---|---|
 | nombre del modelo | `sentinel-qwen2.5-0.5b-q4_k_m` |
 | repo en Hugging Face | `PENDIENTE_DE_EJECUTAR` (org `SGIHACK`, HF: https://huggingface.co/sgihack) |
+| repo publico del dataset y del codigo | https://github.com/eliusobi-art/sentinel-local-ai-eval |
+| notebook de Colab | `sentinel-eval-colab.ipynb` (clona el repo; no necesita Google Drive) |
 | fichero entregable | `sentinel-qwen2.5-0.5b-q4_k_m.gguf` |
 | formato | GGUF, cuantizado a **Q4_K_M** (llama.cpp) |
 | tamano del GGUF | `PENDIENTE_DE_EJECUTAR` MB (ver `salida/gguf.json`, campo `tamano_mb`) |
